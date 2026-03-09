@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Manchester United — Official Site (Demo)</title>
+  <meta name="description" content="Polished one-page Manchester United styled demo with news, players, fixtures, tickets, shop, search and cart (client-side).">
+
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Swiper CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" rel="stylesheet">
+  <!-- AOS CSS -->
+  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+  <!-- Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+
+  <style>
+    :root{
+      --mu-red: #da291c;
+      --mu-gold: #f7c948;
+      --mu-dark: #0b0b0b;
+      --muted: #6b7280;
+    }
+    *{box-sizing:border-box}
+    body{font-family:Inter, 'Segoe UI', Roboto, system-ui, -apple-system, Arial; color:#111; background:#fff; scroll-behavior:smooth}
+
+    /* NAV */
+    .navbar{background:linear-gradient(90deg,var(--mu-dark), #1a1a1a)}
+    .navbar-brand img{height:46px}
+    .nav-link{color:#fff!important; margin:0 .5rem}
+    .nav-link:hover{color:var(--mu-gold)!important}
+    .search-input{min-width:220px}
+
+    /* HERO */
+    .hero{min-height:85vh; display:grid; place-items:center; color:#fff; position:relative; text-align:center; padding:3rem 1rem; background:
+      radial-gradient(circle at 20% 20%, rgba(218,41,28,0.45), transparent 30%),
+      radial-gradient(circle at 80% 80%, rgba(10,10,10,0.4), transparent 30%),
+      url('./images/carrington2.jpg') center/cover no-repeat fixed}
+    .hero::after{content:""; position:absolute; inset:0; background:rgba(0,0,0,0.35)}
+    .hero-inner{position:relative; z-index:2}
+    .hero h1{font-size:clamp(2rem,6vw,4rem); font-weight:800; text-shadow:0 10px 40px rgba(0,0,0,.5)}
+    .hero .lead{opacity:.95}
+    .hero .btn-cta{background:var(--mu-red); color:#fff; border-radius:999px; padding:.7rem 1.3rem; font-weight:700; border:none}
+    .hero .btn-ghost{background:transparent; border:1px solid rgba(255,255,255,0.15); color:#fff; border-radius:999px}
+
+    /* SECTION HEADERS */
+    .section-title{font-weight:800; text-align:center}
+    .section-sub{color:var(--muted); text-align:center}
+    .section-decoration{height:4px; width:84px; background:linear-gradient(90deg,var(--mu-red),var(--mu-gold)); margin:12px auto 22px; border-radius:6px}
+
+    /* NEWS */
+    .news-card{border-radius:14px; overflow:hidden; transition:transform .35s, box-shadow .35s; box-shadow:0 8px 24px rgba(2,6,23,0.06)}
+    .news-card:hover{transform:translateY(-8px); box-shadow:0 20px 50px rgba(2,6,23,0.12)}
+    .news-card img{height:220px; object-fit:cover}
+
+    /* PLAYERS */
+    .player-card{border-radius:14px; overflow:hidden; transition:transform .25s, box-shadow .25s; background:#fff; box-shadow:0 10px 28px rgba(2,6,23,0.06)}
+    .player-card:hover{transform:translateY(-8px)}
+    .player-card img{height:320px; object-fit:cover; width:100%}
+    .player-role{display:inline-block; padding:.2rem .6rem; background:linear-gradient(90deg,#222,var(--mu-red)); color:#fff; border-radius:999px; font-size:.8rem}
+
+    /* FIXTURES */
+    .fixture{background:#fff; border-radius:12px; padding:1rem; box-shadow:0 8px 24px rgba(2,6,23,0.04)}
+    .fixture h5{font-weight:700}
+    .countdown{display:flex; gap:.6rem; justify-content:center}
+    .countdown .box{background:#111827; color:#fff; padding:.5rem .75rem; border-radius:8px; min-width:64px}
+    .countdown small{display:block; opacity:.8}
+
+    /* SHOP */
+    .shop-card{border-radius:12px; overflow:hidden; transition:transform .25s, box-shadow .25s; box-shadow:0 12px 32px rgba(2,6,23,0.06)}
+    .shop-card:hover{transform:translateY(-8px)}
+    .shop-card img{height:240px; object-fit:cover}
+    .price{font-weight:800; color:var(--mu-red)}
+
+    /* OFFCANVAS CART */
+    .offcanvas-body{display:flex; flex-direction:column}
+    .cart-item + .cart-item{margin-top:.5rem}
+    .cart-summary{margin-top:auto}
+
+    /* FOOTER */
+    footer{background:#0b0b0b; color:#cbd5e1; padding:2rem 0}
+    footer a{color:var(--mu-gold); text-decoration:none}
+
+    /* small helpers */
+    .muted{color:var(--muted)}
+    @media (max-width:767px){ .search-input{min-width:100px} }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+    <div class="container">
+      <a class="navbar-brand d-flex align-items-center gap-2" href="#home">
+        <img src="https://upload.wikimedia.org/wikipedia/en/7/7a/Manchester_United_FC_crest.svg" alt="Manchester United crest" loading="lazy">
+        <span class="fw-bold">Manchester United</span>
+      </a>
+
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav"><span class="navbar-toggler-icon"></span></button>
+
+      <div class="collapse navbar-collapse" id="mainNav">
+        <ul class="navbar-nav ms-auto align-items-lg-center">
+          <li class="nav-item"><a class="nav-link" href="#news">News</a></li>
+          <li class="nav-item"><a class="nav-link" href="#fixtures">Fixtures</a></li>
+          <li class="nav-item"><a class="nav-link" href="#players">Players</a></li>
+          <li class="nav-item"><a class="nav-link" href="#shop">Shop</a></li>
+          <li class="nav-item ms-3 d-none d-lg-block">
+            <input id="siteSearch" class="form-control form-control-sm search-input" placeholder="Search players, news, shop..." aria-label="Search">
+          </li>
+          <li class="nav-item ms-3">
+            <button class="btn btn-outline-light" data-bs-toggle="offcanvas" data-bs-target="#cartCanvas" aria-controls="cartCanvas">
+              <i class="bi bi-bag-fill"></i>
+              <span class="cart-count" id="cartCount">0</span>
+            </button>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <header id="home" class="hero">
+    <div class="hero-inner container text-center" data-aos="zoom-in">
+      <h1>Welcome to Manchester United</h1>
+      <p class="lead">The Theatre of Dreams (Demo)</p>
+      <div class="d-flex justify-content-center gap-3 mt-3">
+        <a href="#tickets" class="btn btn-cta">Buy Tickets</a>
+        <a href="#shop" class="btn btn-ghost">Shop Jerseys</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- NEWS -->
+  <section id="news" class="py-5">
+    <div class="container">
+      <h2 class="section-title" data-aos="fade-up">Latest News</h2>
+      <div class="section-decoration" data-aos="fade-up" data-aos-delay="120"></div>
+
+      <div class="row g-4 mt-3" id="newsList">
+        <div class="col-md-4" data-aos="fade-up">
+          <article class="card news-card h-100" data-type="news" data-title="United wins derby">
+            <img src="./images/amad.jpg" class="card-img-top" alt="news">
+            <div class="card-body">
+              <h5 class="card-title">United Wins Derby</h5>
+              <p class="muted">A dramatic comeback secures 3 points at the Theatre of Dreams.</p>
+            </div>
+          </article>
+        </div>
+
+        <div class="col-md-4" data-aos="fade-up" data-aos-delay="120">
+          <article class="card news-card h-100" data-type="news" data-title="New signing announced">
+            <img src="./images/new signing.jpg" class="card-img-top" alt="news">
+            <div class="card-body">
+              <h5 class="card-title">New Signing Announced</h5>
+              <p class="muted">Club confirms the signing of a top talent from abroad.</p>
+            </div>
+          </article>
+        </div>
+
+        <div class="col-md-4" data-aos="fade-up" data-aos-delay="240">
+          <article class="card news-card h-100" data-type="news" data-title="European nights return">
+            <img src="./images/European.jpg" class="card-img-top" alt="news">
+            <div class="card-body">
+              <h5 class="card-title">European Nights Return</h5>
+              <p class="muted">Luke — sorry, the club — prepare for exciting European fixtures.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FIXTURES & TICKETS -->
+  <section id="fixtures" class="py-5 bg-light">
+    <div class="container">
+      <h2 class="section-title" data-aos="fade-up">Fixtures & Tickets</h2>
+      <div class="section-decoration" data-aos="fade-up" data-aos-delay="120"></div>
+
+      <div class="row g-4 mt-4">
+        <div class="col-lg-4" data-aos="zoom-in">
+          <div class="fixture text-center p-4">
+            <span class="badge bg-danger mb-2">Premier League</span>
+            <h5 class="mb-1">Man United vs Liverpool</h5>
+            <p class="muted small">Sat • Sept 20 • 19:45 • Old Trafford</p>
+            <div class="countdown mt-3" data-datetime="2025-09-20T19:45:00">
+              <div class="box"><div class="num" data-key="d">0</div><small>Days</small></div>
+              <div class="box"><div class="num" data-key="h">0</div><small>Hours</small></div>
+              <div class="box"><div class="num" data-key="m">0</div><small>Mins</small></div>
+              <div class="box"><div class="num" data-key="s">0</div><small>Secs</small></div>
+            </div>
+            <div class="mt-3">
+              <button class="btn btn-cta" onclick="alert('Redirect to ticket checkout (demo)')">Buy Tickets</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-lg-4" data-aos="zoom-in" data-aos-delay="120">
+          <div class="fixture p-4 text-center">
+            <span class="badge bg-danger mb-2">Europa</span>
+            <h5 class="mb-1">Man United vs PSG</h5>
+            <p class="muted small">Thu • Sept 25 • 20:00 • Old Trafford</p>
+            <div class="mt-3"><button class="btn btn-outline-dark" onclick="alert('Tickets demo')">Get Tickets</button></div>
+          </div>
+        </div>
+
+        <div class="col-lg-4" data-aos="zoom-in" data-aos-delay="240">
+          <div class="fixture p-4 text-center">
+            <span class="badge bg-danger mb-2">FA Cup</span>
+            <h5 class="mb-1">Man United vs Chelsea</h5>
+            <p class="muted small">Wed • Oct 01 • 18:30 • Old Trafford</p>
+            <div class="mt-3"><button class="btn btn-outline-dark" onclick="alert('Tickets demo')">Get Tickets</button></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PLAYERS (swipeable) -->
+  <section id="players" class="py-5">
+    <div class="container">
+      <h2 class="section-title" data-aos="fade-up">First Team</h2>
+      <div class="section-decoration" data-aos="fade-up" data-aos-delay="120"></div>
+
+      <div class="swiper mySwiper" data-aos="fade-up" data-aos-delay="0">
+        <div class="swiper-wrapper">
+          <!-- Slide 1 -->
+          <div class="swiper-slide">
+            <div class="card player-card">
+              <img src="./images/mount.jpg" class="card-img-top player-img" alt="player">
+              <div class="card-body text-center">
+                <div class="player-role mb-2">FW</div>
+                <h5 class="mb-0">Mount</h5>
+                <small class="muted">#7 — Forward</small>
+              </div>
+            </div>
+          </div>
+
+          <!-- Slide 2 -->
+          <div class="swiper-slide">
+            <div class="card player-card">
+              <img src="./images/bruno.jpg" class="card-img-top player-img" alt="player">
+              <div class="card-body text-center">
+                <div class="player-role mb-2">MF</div>
+                <h5 class="mb-0">Bruno Fernandes</h5>
+                <small class="muted">#8 — Midfielder</small>
+              </div>
+            </div>
+          </div>
+
+          <!-- Slide 3 -->
+          <div class="swiper-slide">
+            <div class="card player-card">
+              <img src="./images/sesko.jpg" class="card-img-top player-img" alt="player">
+              <div class="card-body text-center">
+                <div class="player-role mb-2">FW</div>
+                <h5 class="mb-0">Benjamin Sesko</h5>
+                <small class="muted">#30 — Striker</small>
+              </div>
+            </div>
+          </div>
+
+          <!-- Slide 4 -->
+          <div class="swiper-slide">
+            <div class="card player-card">
+              <img src="./images/kobbie.jpg" class="card-img-top player-img" alt="player">
+              <div class="card-body text-center">
+                <div class="player-role mb-2">MF</div>
+                <h5 class="mb-0">Kobbie Mainoo</h5>
+                <small class="muted">#37 — Midfielder</small>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="swiper-pagination"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SHOP -->
+  <section id="shop" class="py-5 bg-light">
+    <div class="container">
+      <h2 class="section-title" data-aos="fade-up">Official Store</h2>
+      <p class="section-sub mb-4" data-aos="fade-up">Jerseys, training wear & accessories</p>
+
+      <div class="row g-4" id="productList">
+        <div class="col-md-4" data-aos="zoom-in">
+          <div class="card shop-card h-100" data-type="product" data-title="Home Jersey 24/25">
+            <img src="./images/Home.jpg" class="card-img-top" alt="home jersey">
+            <div class="card-body text-center">
+              <h5 class="card-title">Home Jersey 24/25</h5>
+              <p class="price">$89.00</p>
+              <button class="btn btn-dark btn-sm add-to-cart" data-product='{"id":"home-24","name":"Home Jersey 24/25","price":89}'>Add to Cart</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-4" data-aos="zoom-in" data-aos-delay="120">
+          <div class="card shop-card h-100" data-type="product" data-title="Away Jersey 24/25">
+            <img src="./images/away.jpg" class="card-img-top" alt="away jersey">
+            <div class="card-body text-center">
+              <h5 class="card-title">Away Jersey 24/25</h5>
+              <p class="price">$84.00</p>
+              <button class="btn btn-dark btn-sm add-to-cart" data-product='{"id":"away-24","name":"Away Jersey 24/25","price":84}'>Add to Cart</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-4" data-aos="zoom-in" data-aos-delay="240">
+          <div class="card shop-card h-100" data-type="product" data-title="Club Scarf">
+            <img src="./images/away2.jpg" class="card-img-top" alt="scarf">
+            <div class="card-body text-center">
+              <h5 class="card-title">Away Jersey 2 24/25</h5>
+              <p class="price">$24.00</p>
+              <button class="btn btn-dark btn-sm add-to-cart" data-product='{"id":"scarf-1","name":"Away Jersey 2","price":24}'>Add to Cart</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- CART OFFCANVAS -->
+  <div class="offcanvas offcanvas-end" tabindex="-1" id="cartCanvas" aria-labelledby="cartCanvasLabel">
+    <div class="offcanvas-header">
+      <h5 id="cartCanvasLabel"><i class="bi bi-bag-fill"></i> Your Cart</h5>
+      <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+    </div>
+    <div class="offcanvas-body d-flex flex-column">
+      <ul class="list-group mb-3" id="cartItems"></ul>
+      <div class="cart-summary">
+        <div class="d-flex justify-content-between align-items-center mb-2">
+          <strong>Subtotal</strong>
+          <div id="cartSubtotal">$0.00</div>
+        </div>
+        <div class="d-flex justify-content-between align-items-center mb-3">
+          <strong>Delivery</strong>
+          <div id="cartDelivery">$0.00</div>
+        </div>
+        <div class="d-flex justify-content-between align-items-center mb-3">
+          <strong>Total</strong>
+          <div id="cartTotal" class="fs-5 fw-bold">$0.00</div>
+        </div>
+        <button class="btn btn-cta w-100 mb-2" id="checkoutBtn">Proceed to Checkout</button>
+        <button class="btn btn-outline-dark w-100" data-bs-dismiss="offcanvas">Continue shopping</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer class="mt-5">
+    <div class="container">
+      <div class="row align-items-center">
+        <div class="col-md-6 text-center text-md-start mb-2 mb-md-0">
+          <small>&copy; <span id="year"></span> Manchester United (Demo) — All rights reserved.</small>
+        </div>
+        <div class="col-md-6 text-center text-md-end">
+          <a href="#" class="me-3"><i class="bi bi-facebook"></i></a>
+          <a href="#" class="me-3"><i class="bi bi-twitter"></i></a>
+          <a href="#" class="me-3"><i class="bi bi-instagram"></i></a>
+          <a href="#" class="me-3"><i class="bi bi-youtube"></i></a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- SCRIPTS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+  <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+
+  <script>
+    // Init AOS & Swiper
+    AOS.init({duration:900, once:true});
+    const swiper = new Swiper('.mySwiper', {slidesPerView:1, spaceBetween:20, loop:true, pagination:{el:'.swiper-pagination', clickable:true}, breakpoints:{768:{slidesPerView:2}, 992:{slidesPerView:3}}});
+
+    // Countdown helper
+    function startCountdown(container){
+      const dt = container.getAttribute('data-datetime');
+      if(!dt) return;
+      const target = new Date(dt).getTime();
+      const keys = {d:container.querySelector('[data-key="d"]'), h:container.querySelector('[data-key="h"]'), m:container.querySelector('[data-key="m"]'), s:container.querySelector('[data-key="s"]')};
+      function tick(){
+        const now = Date.now();
+        const diff = Math.max(0, target-now);
+        const d = Math.floor(diff/86400000);
+        const h = Math.floor(diff%86400000/3600000);
+        const m = Math.floor(diff%3600000/60000);
+        const s = Math.floor(diff%60000/1000);
+        keys.d.textContent = d; keys.h.textContent = h; keys.m.textContent = m; keys.s.textContent = s;
+      }
+      tick(); return setInterval(tick,1000);
+    }
+    document.querySelectorAll('.countdown').forEach(startCountdown);
+
+    // Client-side cart
+    const cart = []; // {id,name,price,qty}
+    const cartItemsEl = document.getElementById('cartItems');
+    const cartCountEl = document.getElementById('cartCount');
+    const cartSubtotalEl = document.getElementById('cartSubtotal');
+    const cartDeliveryEl = document.getElementById('cartDelivery');
+    const cartTotalEl = document.getElementById('cartTotal');
+
+    function format(v){ return '$' + v.toFixed(2); }
+
+    function renderCart(){
+      cartItemsEl.innerHTML = '';
+      let subtotal = 0;
+      cart.forEach((it, idx)=>{
+        subtotal += it.price * it.qty;
+        const li = document.createElement('li');
+        li.className = 'list-group-item d-flex justify-content-between align-items-center cart-item';
+        li.innerHTML = `
+          <div>
+            <strong>${it.name}</strong>
+            <div class="small text-muted">${format(it.price)} × ${it.qty}</div>
+          </div>
+          <div class="btn-group btn-group-sm" role="group">
+            <button class="btn btn-outline-secondary" data-idx="${idx}" data-act="dec">-</button>
+            <button class="btn btn-outline-secondary" data-idx="${idx}" data-act="inc">+</button>
+            <button class="btn btn-outline-danger" data-idx="${idx}" data-act="del"><i class="bi bi-trash"></i></button>
+          </div>
+        `;
+        cartItemsEl.appendChild(li);
+      });
+
+      // delivery logic (simple): free over $100, else $5
+      const delivery = subtotal > 100 ? 0 : (subtotal === 0 ? 0 : 5);
+      const total = subtotal + delivery;
+
+      cartSubtotalEl.textContent = format(subtotal);
+      cartDeliveryEl.textContent = format(delivery);
+      cartTotalEl.textContent = format(total);
+      cartCountEl.textContent = cart.reduce((s,i)=>s+i.qty,0);
+    }
+
+    // Add to cart handlers
+    document.querySelectorAll('.add-to-cart').forEach(btn=>{
+      btn.addEventListener('click', ()=>{
+        const p = JSON.parse(btn.getAttribute('data-product'));
+        const found = cart.find(x=>x.id===p.id);
+        if(found) found.qty++; else cart.push({...p, qty:1});
+        renderCart();
+        const off = new bootstrap.Offcanvas(document.getElementById('cartCanvas'));
+        off.show();
+      });
+    });
+
+    // Cart actions (delegate)
+    cartItemsEl.addEventListener('click', (e)=>{
+      const btn = e.target.closest('button'); if(!btn) return;
+      const idx = Number(btn.dataset.idx); const act = btn.dataset.act;
+      if(act==='inc') cart[idx].qty++;
+      if(act==='dec'){ cart[idx].qty = Math.max(1, cart[idx].qty-1); }
+      if(act==='del') cart.splice(idx,1);
+      renderCart();
+    });
+
+    // Checkout btn demo
+    document.getElementById('checkoutBtn').addEventListener('click', ()=>{
+      if(cart.length===0){ alert('Your cart is empty'); return; }
+      alert('This is a demo. Implement real checkout to process payments.');
+    });
+
+    // Site search (search box in navbar)
+    const siteSearch = document.getElementById('siteSearch');
+    function runSearch(q){
+      q = q.trim().toLowerCase();
+      // highlight matching cards + scroll to first
+      const cards = document.querySelectorAll('[data-type], .player-card');
+      let first = null;
+      cards.forEach(c=>{
+        const title = (c.dataset.title || c.innerText || '').toLowerCase();
+        if(q && title.includes(q)){
+          c.classList.add('match-highlight');
+          if(!first) first = c;
+        } else {
+          c.classList.remove('match-highlight');
+        }
+      });
+      if(first){ first.scrollIntoView({behavior:'smooth', block:'center'}); }
+    }
+    siteSearch && siteSearch.addEventListener('input', e=> runSearch(e.target.value));
+
+    // small keyboard shortcut to focus search
+    document.addEventListener('keydown', e=>{ if(e.key === 'k' && (e.ctrlKey || e.metaKey)){ e.preventDefault(); siteSearch && siteSearch.focus(); }});
+
+    // Set year
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Initialize Swiper for players
+    new Swiper('.mySwiper', {slidesPerView:1, spaceBetween:16, loop:true, pagination:{el:'.swiper-pagination', clickable:true}, breakpoints:{768:{slidesPerView:2}, 992:{slidesPerView:3}}});
+  </script>
+</body>
+</html>
